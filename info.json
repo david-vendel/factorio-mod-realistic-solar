@@ -1,7 +1,7 @@
 {
-    "name": "realistic-solar",
+    "name": "realistic-solar-graph",
     "version": "0.1.0",
-    "title": "Realistic Solar",
+    "title": "Realistic Solar Graph",
     "author": "justdvl",
     "factorio_version": "2.0",
     "dependencies": ["base >= 1.1"],

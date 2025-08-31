@@ -1,1 +1,1 @@
-# factorio-mod-realistic-solar
+# factorio-mod-realistic-solar-graph

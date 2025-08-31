@@ -1,4 +1,4 @@
--- Realistic Sunshine — simple curve via surface.solar_power_multiplier
+-- Realistic Solar Graph — simple curve via surface.solar_power_multiplier
 -- Factorio 2.0+ / Space Age ready
 
 -- ==========================
@@ -29,7 +29,7 @@ local function read_cfg()
 
   -- **new**: scaling factor
   global.cfg.scale = (settings.global["rsolar-solar-scaling-factor"]
-      and settings.global["rsolar-solar-scaling-factor"].value) or 2.39
+      and settings.global["rsolar-solar-scaling-factor"].value) or 2.45
 
   if game and game.tick then
     global.start_tick = game.tick
@@ -185,7 +185,7 @@ for _, surface in pairs(game.surfaces) do
 
   -- Smooth, realistic solar: weak dawn/dusk, rounded noon.
   -- global.cfg.scale is so total energy generated per day remains same as in vanilla game.
-surface.solar_power_multiplier = mult * (global.cfg.scale or 2.39)
+surface.solar_power_multiplier = mult * (global.cfg.scale or 2.45)
 end
 
 end)
