@@ -1,0 +1,9 @@
+{
+    "name": "realistic-solar",
+    "version": "0.1.0",
+    "title": "Realistic Solar",
+    "author": "justdvl",
+    "factorio_version": "2.0",
+    "dependencies": ["base >= 1.1"],
+    "description": "Changes solar power curve to a realistic curve."
+}
