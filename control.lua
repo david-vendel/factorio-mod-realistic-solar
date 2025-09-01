@@ -11,6 +11,41 @@ local function ensure_globals()
   if global.start_tick == nil then global.start_tick = 0 end
 end
 
+global.pollution_cache = global.pollution_cache or {}  -- key -> {v, tick}
+
+-- pollution helpers
+local function chunk_xy(pos)
+  return math.floor(pos.x / 32), math.floor(pos.y / 32)
+end
+
+local function pollution_factor(surface, pos)
+  local cfg = global.cfg
+  if not cfg.pollution_enabled then return 1.0 end
+
+  local cx, cy = chunk_xy(pos)
+  local key = surface.index .. ":" .. cx .. ":" .. cy
+  local entry = global.pollution_cache[key]
+  local now = game.tick
+
+  if not entry or (now - entry.tick) > (cfg.pollution_ttl or 300) then
+    -- sample pollution at chunk center
+    local center = {x = cx * 32 + 16, y = cy * 32 + 16}
+    local p = surface.get_pollution(center) or 0
+
+    -- attenuation: exp(-alpha * pollution), floored at pollution_min
+    local alpha = cfg.pollution_alpha or 0.0015
+    local f = math.exp(-alpha * p)
+    local floorf = cfg.pollution_min or 0.5
+    if f < floorf then f = floorf end
+
+    entry = { v = f, tick = now }
+    global.pollution_cache[key] = entry
+  end
+
+  return entry.v
+end
+-- pollution helpers
+
 local function read_cfg()
   global.cfg.day_minutes = (settings.global["rsun-daylength-minutes"]
       and settings.global["rsun-daylength-minutes"].value) or 3
@@ -38,6 +73,19 @@ local function read_cfg()
         " min, scaling=", global.cfg.scale})
     end
   end
+
+    global.cfg.pollution_enabled = (settings.global["rsun-pollution-enabled"]
+    and settings.global["rsun-pollution-enabled"].value) or true
+
+  global.cfg.pollution_alpha = (settings.global["rsun-pollution-alpha"]
+    and settings.global["rsun-pollution-alpha"].value) or 0.0015
+
+  global.cfg.pollution_min = (settings.global["rsun-pollution-min-factor"]
+    and settings.global["rsun-pollution-min-factor"].value) or 0.50
+
+  global.cfg.pollution_ttl = (settings.global["rsun-pollution-cache-ticks"]
+    and settings.global["rsun-pollution-cache-ticks"].value) or 300
+
 end
 
 
